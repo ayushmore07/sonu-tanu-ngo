@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Education Support Form | SONVI NGO - Admin Ready</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 20px;
+        }
+
+        .wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Image Section */
+        .image-section {
+            flex: 1;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80') center/cover;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .image-text {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            color: white;
+            z-index: 2;
+            max-width: 80%;
+        }
+
+        .image-text h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .image-text p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Form Section */
+        .form-section {
+            flex: 1.2;
+            padding: 50px 40px;
+            background: #fff;
+        }
+
+        .form-section h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 2px solid #e1e8ed;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 12px rgba(102, 126, 234, 0.2);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .radio-group {
+            margin: 30px 0;
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
+            border-radius: 15px;
+            border: 2px solid #e1e8ed;
+        }
+
+        .radio-option {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .radio-option:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .radio-option.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .radio-input {
+            display: none;
+        }
+
+        .section-box {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #e1e8ed;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .section-box.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .payment-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .small-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 50px;
+        }
+
+        .small-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .address-info {
+            margin-top: 15px;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #28a745;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        #message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        .input-error {
+            border-color: #dc3545 !important;
+            background: #f8d7da !important;
+            box-shadow: 0 0 8px rgba(220, 53, 69, 0.2) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .wrapper {
+                flex-direction: column;
+            }
+            .image-section {
+                height: 250px;
+            }
+            .form-section {
+                padding: 30px 25px;
+            }
+            .radio-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Image Side -->
+        <div class="image-section">
+            <div class="image-text">
+                <h2><i class="fas fa-graduation-cap"></i> Support a Child's Future</h2>
+                <p>Your contribution provides school kits, uniforms, books & scholarships to underprivileged children.</p>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="form-section">
+            <h1><i class="fas fa-book-open"></i> Education Support Form</h1>
+
+            <form id="educationForm">
+                <label>Full Name <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+                <label>Age <span style="color: #dc3545;">*</span></label>
+                <input type="number" id="age" placeholder="Enter your age" min="5" max="18" required>
+
+                <label>Address <span style="color: #dc3545;">*</span></label>
+                <input type="text" id="address" placeholder="Enter your complete address" required>
+
+                <label>Contact Number <span style="color: #dc3545;">*</span></label>
+                <input type="tel" id="contact" placeholder="Enter 10-digit mobile number" required>
+
+                <div class="radio-group">
+                    <div class="radio-option" onclick="toggleRadio(this)">
+                        <input type="radio" name="donateType" value="amount" class="radio-input">
+                        <div style="font-size: 24px; margin-bottom: 10px;"><i class="fas fa-rupee-sign"></i></div>
+                        <div>Donate Amount</div>
+                        <small>₹2,500 - ₹25,000</small>
+                    </div>
+                    <div class="radio-option" onclick="toggleRadio(this)">
+                        <input type="radio" name="donateType" value="material" class="radio-input">
+                        <div style="font-size: 24px; margin-bottom: 10px;"><i class="fas fa-book"></i></div>
+                        <div>Donate Material</div>
+                        <small>Books, Uniforms, Bags</small>
+                    </div>
+                </div>
+
+                <!-- Amount Section -->
+                <div id="amountSection" class="section-box">
+                    <label>Donation Amount (₹) <span style="color: #dc3545;">*</span></label>
+                    <input type="number" id="amountValue" placeholder="Enter amount (Min ₹2500)" min="2500">
+                    <div class="payment-buttons">
+                        <button type="button" class="small-btn" onclick="simulatePayment('GPay')">
+                            <i class="fab fa-google-pay"></i> GPay
+                        </button>
+                        <button type="button" class="small-btn" onclick="simulatePayment('Card')">
+                            <i class="fas fa-credit-card"></i> Card/UPI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Material Section -->
+                <div id="materialSection" class="section-box">
+                    <label>Material Type <span style="color: #dc3545;">*</span></label>
+                    <select id="materialType">
+                        <option value="">Select Material Type</option>
+                        <option value="School Books (Full Set)">School Books (Full Set)</option>
+                        <option value="Complete Uniforms">Complete Uniforms</option>
+                        <option value="School Bag + Stationery">School Bag + Stationery</option>
+                        <option value="Complete Kit">Complete Kit (All Items)</option>
+                    </select>
+                    <label>Quantity <span style="color: #dc3545;">*</span></label>
+                    <input type="number" id="materialQuantity" placeholder="Enter quantity (1-10)" min="1" max="10">
+                    <button type="button" class="small-btn" onclick="showAddress()">
+                        <i class="fas fa-map-marker-alt"></i> Get Delivery Address
+                    </button>
+                    <div id="addressInfo" class="address-info">
+                        <strong>📍 SONVI NGO - Education Center</strong><br>
+                        Near City Hospital, Kolhapur, Maharashtra 416001<br>
+                        <small>Call: +91 98765 43210 | Mon-Sat 10AM-6PM</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentRadio = null;
+
+        // Form validation and submission functions
+        function toggleRadio(element) {
+            // Remove active from all
+            document.querySelectorAll('.radio-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            
+            // Activate clicked one
+            element.classList.add('active');
+            currentRadio = element;
+            
+            // Show relevant section
+            const value = element.querySelector('input').value;
+            document.getElementById('amountSection').classList.toggle('active', value === 'amount');
+            document.getElementById('materialSection').classList.toggle('active', value === 'material');
+            
+            // Clear errors
+            clearAllErrors();
+        }
+
+        function showAmount() {
+            document.querySelector('input[value="amount"]').parentElement.click();
+        }
+
+        function showMaterial() {
+            document.querySelector('input[value="material"]').parentElement.click();
+        }
+
+        function showAddress() {
+            document.getElementById('addressInfo').style.display = 'block';
+            showNotification('Address revealed! Contact us for pickup schedule.', 'success');
+        }
+
+        function simulatePayment(method) {
+            showNotification(`${method} payment simulation successful! Form ready for submission.`, 'success');
+        }
+
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (!field) return true;
+            
+            const value = field.value.trim();
+            let isValid = true;
+            
+            switch(fieldId) {
+                case 'fullName':
+                    if (!value) {
+                        showFieldError('fullName', 'Full name is required');
+                        isValid = false;
+                    } else if (value.length < 2 || !/^[a-zA-Z\s]+$/.test(value)) {
+                        showFieldError('fullName', 'Enter valid name (2+ letters only)');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'age':
+                    const age = parseInt(value);
+                    if (!value || age < 5 || age > 18) {
+                        showFieldError('age', 'Age must be 5-18 years');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'address':
+                    if (!value || value.length < 10) {
+                        showFieldError('address', 'Address must be 10+ characters');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'contact':
+                    if (!value || !/^[6-9]\d{9}$/.test(value)) {
+                        showFieldError('contact', 'Enter valid 10-digit phone number');
+                        isValid = false;
+                    }
+                    break;
+            }
+            
+            return isValid;
+        }
+
+        function validateForm() {
+            let isValid = true;
+            
+            // Basic validation
+            isValid = validateField('fullName') && isValid;
+            isValid = validateField('age') && isValid;
+            isValid = validateField('address') && isValid;
+            isValid = validateField('contact') && isValid;
+            
+            // Radio selection
+            if (!currentRadio) {
+                showMessage('Please select donation type (Amount or Material)', 'error');
+                isValid = false;
+            } else {
+                const type = currentRadio.querySelector('input').value;
+                
+                if (type === 'amount') {
+                    const amount = document.getElementById('amountValue').value;
+                    if (!amount || parseInt(amount) < 2500) {
+                        showMessage('Minimum donation amount is ₹2500', 'error');
+                        isValid = false;
+                    }
+                } else if (type === 'material') {
+                    const materialType = document.getElementById('materialType').value;
+                    const quantity = document.getElementById('materialQuantity').value;
+                    if (!materialType || !quantity || parseInt(quantity) < 1) {
+                        showMessage('Please select material type and quantity (1+)', 'error');
+                        isValid = false;
+                    }
+                }
+            }
+            
+            return isValid;
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            field.classList.add('input-error');
+            
+            // Remove existing error messages and show new one briefly
+            clearAllErrors();
+            showMessage(message, 'error');
+        }
+
+        function clearFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (field) field.classList.remove('input-error');
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll('.input-error').forEach(field => {
+                field.classList.remove('input-error');
+            });
+            const message = document.getElementById('message');
+            message.className = '';
+            message.style.display = 'none';
+        }
+
+        function showMessage(text, type) {
+            const message = document.getElementById('message');
+            message.textContent = text;
+            message.className = type;
+            message.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        function submitForm() {
+            if (!validateForm()) return;
+            
+            // Collect form data
+            const donateType = currentRadio.querySelector('input').value;
+            let donationDetails = {};
+            
+            if (donateType === 'amount') {
+                donationDetails = {
+                    type: 'financial',
+                    value: parseInt(document.getElementById('amountValue').value)
+                };
+            } else {
+                donationDetails = {
+                    type: 'material',
+                    value: document.getElementById('materialType').value,
+                    quantity: parseInt(document.getElementById('materialQuantity').value)
+                };
+            }
+            
+            // Create complete record for admin
+            const formData = {
+                id: 'EDU' + Date.now(),
+                name: document.getElementById('fullName').value.trim(),
+                age: parseInt(document.getElementById('age').value),
+                address: document.getElementById('address').value.trim(),
+                contact: document.getElementById('contact').value.trim(),
+                donation: donationDetails,
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'pending',
+                timestamp: Date.now()
+            };
+            
+            // Save to localStorage for admin dashboard
+            try {
+                let educationData = JSON.parse(localStorage.getItem('educationSupport')) || [];
+                educationData.unshift(formData); // Newest first
+                localStorage.setItem('educationSupport', JSON.stringify(educationData));
+                
+                showMessage('🎉 Thank you! Your application has been submitted successfully. Our team will contact you within 24 hours.', 'success');
+                
+                // Reset form
+                document.getElementById('educationForm').reset();
+                document.getElementById('amountSection').classList.remove('active');
+                document.getElementById('materialSection').classList.remove('active');
+                document.getElementById('addressInfo').style.display = 'none';
+                currentRadio = null;
+                
+                console.log('✅ Saved to admin dashboard:', formData);
+                console.log('📊 Total records:', educationData.length);
+                
+            } catch (error) {
+                showMessage('Error saving data. Please try again.', 'error');
+                console.error('LocalStorage error:', error);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 30px; right: 30px;
+                padding: 15px 25px; background: ${
+                    type === 'success' ? '#28a745' : 
+                    type === 'error' ? '#dc3545' : '#667eea'
+                };
+                color: white; border-radius: 10px; z-index: 1000;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                font-weight: 600;
+                transform: translateX(350px); transition: all 0.4s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            setTimeout(() => {
+                notification.style.transform = 'translateX(350px)';
+                setTimeout(() => notification.remove(), 400);
+            }, 4000);
+        }
+
+        // Real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            ['fullName', 'age', 'address', 'contact'].forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener('blur', () => validateField(id));
+                    input.addEventListener('input', () => clearFieldError(id));
+                }
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('educationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitForm();
+        });
+    </script>
+</body>
+</html>

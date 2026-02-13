@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 SONVI NGO - Fast Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .date-time {
+            background: #f8fafc;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .stat-card:nth-child(1) { border-top-color: #10b981; }
+        .stat-card:nth-child(2) { border-top-color: #f59e0b; }
+        .stat-card:nth-child(3) { border-top-color: #3b82f6; }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .stat-card:nth-child(1) .stat-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .stat-card:nth-child(2) .stat-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .stat-card:nth-child(3) .stat-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* TABS */
+        .tabs {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            background: transparent;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* TABLE */
+        .table-container {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .table-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .search-box {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            width: 300px;
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 20px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status.pending { background: #fef3c7; color: #92400e; }
+        .status.completed { background: #dcfce7; color: #166534; }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-view { background: #3b82f6; color: white; }
+        .btn-delete { background: #ef4444; color: white; }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .tabs {
+                flex-direction: column;
+            }
+            .table-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .dashboard {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                    <h1>SONVI NGO</h1>
+                    <p>Admin Dashboard - Live Data</p>
+                </div>
+            </div>
+            <div class="date-time" id="datetime"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-number" id="eduCount">0</div>
+                <div class="stat-label">Education Support</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" id="oldageCount">0</div>
+                <div class="stat-label">Old Age Support</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="stat-number" id="organCount">0</div>
+                <div class="stat-label">Organ Registry</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="education">📚 Education Support</button>
+            <button class="tab-btn" data-tab="oldage">👴 Old Age Support</button>
+            <button class="tab-btn" data-tab="organ">🫀 Organ Registry</button>
+        </div>
+
+        <!-- Tables -->
+        <div id="educationTable" class="table-container active">
+            <div class="table-header">
+                <h2 class="section-title">Education Support Records</h2>
+                <input type="text" class="search-box" id="eduSearch" placeholder="🔍 Search records...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Contact</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="eduTbody"></tbody>
+            </table>
+        </div>
+
+        <div id="oldageTable" class="table-container">
+            <div class="table-header">
+                <h2 class="section-title">Old Age Support Records</h2>
+                <input type="text" class="search-box" id="oldageSearch" placeholder="🔍 Search records...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Type</th>
+                        <th>Details</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="oldageTbody"></tbody>
+            </table>
+        </div>
+
+        <div id="organTable" class="table-container">
+            <div class="table-header">
+                <h2 class="section-title">Organ Registration Records</h2>
+                <input type="text" class="search-box" id="organSearch" placeholder="🔍 Search records...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Blood Group</th>
+                        <th>Organs</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="organTbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        class FastDashboard {
+            constructor() {
+                this.data = {
+                    education: JSON.parse(localStorage.getItem('educationSupport')) || [],
+                    oldage: JSON.parse(localStorage.getItem('oldageSupport')) || [],
+                    organ: JSON.parse(localStorage.getItem('organDonations')) || []
+                };
+                this.init();
+            }
+
+            init() {
+                this.updateDateTime();
+                this.updateCounters();
+                this.renderTables();
+                this.bindEvents();
+                setInterval(() => this.updateDateTime(), 1000);
+            }
+
+            updateDateTime() {
+                const now = new Date();
+                document.getElementById('datetime').textContent = now.toLocaleString('en-IN', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+            updateCounters() {
+                document.getElementById('eduCount').textContent = this.data.education.length;
+                document.getElementById('oldageCount').textContent = this.data.oldage.length;
+                document.getElementById('organCount').textContent = this.data.organ.length;
+            }
+
+            renderTables() {
+                this.renderTable('eduTbody', this.data.education, [
+                    {key: 'id', short: true},
+                    {key: 'name'},
+                    {key: 'age', short: true},
+                    {key: 'contact', short: true},
+                    {key: 'donationType', render: (v) => v || '-'},
+                    {key: 'amount', render: (v) => v || '-'},
+                    {key: 'date'},
+                    {key: 'status', type: 'status'}
+                ]);
+
+                this.renderTable('oldageTbody', this.data.oldage, [
+                    {key: 'id', short: true},
+                    {key: 'name'},
+                    {key: 'contact', short: true},
+                    {key: 'supportType'},
+                    {key: 'supportDetails', render: (v) => v || '-'},
+                    {key: 'date'},
+                    {key: 'status', type: 'status'}
+                ]);
+
+                this.renderTable('organTbody', this.data.organ, [
+                    {key: 'id', short: true},
+                    {key: 'name'},
+                    {key: 'phone', short: true},
+                    {key: 'bloodGroup'},
+                    {key: 'organs', render: (v) => Array.isArray(v) ? v.slice(0,2).join(', ') + (v.length > 2 ? '...' : '') : v},
+                    {key: 'dateSubmitted', label: 'Date'},
+                    {key: 'status', type: 'status'}
+                ]);
+            }
+
+            renderTable(tbodyId, data, columns) {
+                const tbody = document.getElementById(tbodyId);
+                if (!data.length) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="${columns.length + 1}" class="empty-state">
+                                <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+                                <div>No records found</div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = data.map((row, i) => {
+                    return `
+                        <tr>
+                            ${columns.map(col => {
+                                let value = row[col.key] || '-';
+                                if (col.render) value = col.render(value);
+                                if (col.type === 'status') {
+                                    return `<td><span class="status status-${value.toLowerCase()}">${value}</span></td>`;
+                                }
+                                return `<td${col.short ? ' style="max-width:100px;overflow:hidden;text-overflow:ellipsis;"' : ''}>${value}</td>`;
+                            }).join('')}
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-view" onclick="dashboard.viewRecord('${tbodyId}', ${i})">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-delete" onclick="dashboard.deleteRecord('${tbodyId}', ${i})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            bindEvents() {
+                // Tab switching
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        document.querySelectorAll('.table-container').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        document.getElementById(e.target.dataset.tab + 'Table').classList.add('active');
+                    });
+                });
+
+                // Search
+                document.getElementById('eduSearch').addEventListener('input', (e) => this.searchTable('eduTbody', e.target.value));
+                document.getElementById('oldageSearch').addEventListener('input', (e) => this.searchTable('oldageTbody', e.target.value));
+                document.getElementById('organSearch').addEventListener('input', (e) => this.searchTable('organTbody', e.target.value));
+            }
+
+            searchTable(tbodyId, query) {
+                const rows = document.querySelectorAll(`#${tbodyId} tr`);
+                query = query.toLowerCase();
+                rows.forEach(row => {
+                    if (row.classList.contains('empty-state')) return;
+                    row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+                });
+            }
+
+            viewRecord(tableId, index) {
+                const data = tableId.includes('edu') ? this.data.education :
+                           tableId.includes('oldage') ? this.data.oldage : this.data.organ;
+                const record = data[index];
+                alert(`Record Details:\n\n${JSON.stringify(record, null, 2)}`);
+            }
+
+            deleteRecord(tableId, index) {
+                if (!confirm('Delete this record?')) return;
+                
+                const dataKey = tableId.includes('edu') ? 'education' :
+                               tableId.includes('oldage') ? 'oldage' : 'organ';
+                
+                this.data[dataKey].splice(index, 1);
+                localStorage.setItem(
+                    dataKey === 'education' ? 'educationSupport' :
+                    dataKey === 'oldage' ? 'oldageSupport' : 'organDonations',
+                    JSON.stringify(this.data[dataKey])
+                );
+                
+                this.updateCounters();
+                this.renderTables();
+            }
+        }
+
+        // Initialize
+        const dashboard = new FastDashboard();
+        window.dashboard = dashboard;
+
+        // Auto-refresh every 10 seconds
+        setInterval(() => {
+            dashboard.data = {
+                education: JSON.parse(localStorage.getItem('educationSupport')) || [],
+                oldage: JSON.parse(localStorage.getItem('oldageSupport')) || [],
+                organ: JSON.parse(localStorage.getItem('organDonations')) || []
+            };
+            dashboard.updateCounters();
+            dashboard.renderTables();
+        }, 10000);
+    </script>
+</body>
+</html>

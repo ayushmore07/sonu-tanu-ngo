@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👴 Vruddhashram Support Form | SONVI NGO - Admin Ready</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(128,0,0,0.8), rgba(139,0,0,0.6)), 
+                        url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 45px 35px;
+            box-shadow: 0 30px 80px rgba(128,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #8B0000, #DC143C, #B22222);
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 2px solid #e1e8ed;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #f8f9fa;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 4px rgba(139,0,0,0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .input-error {
+            border-color: #e74c3c !important;
+            background: #fdf2f2 !important;
+            box-shadow: 0 0 0 3px rgba(231,76,60,0.1) !important;
+        }
+
+        .support-type-group {
+            margin: 30px 0;
+        }
+
+        .support-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .support-option {
+            flex: 1;
+            min-width: 140px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 2px solid #e1e8ed;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-option:hover {
+            border-color: #8B0000;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(139,0,0,0.15);
+        }
+
+        .support-option.active {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border-color: #8B0000;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(139,0,0,0.3);
+        }
+
+        .support-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .dynamic-fields {
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff8f8, #f8f4f4);
+            border-radius: 16px;
+            border: 2px solid #ffe6e6;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dynamic-fields.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dynamic-group {
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(139,0,0,0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                padding: 30px 25px;
+            }
+            .support-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1 class="form-title">
+                <i class="fas fa-heart"></i> Vruddhashram Support
+            </h1>
+            <p class="form-subtitle">Help our elders live with dignity and care</p>
+        </div>
+
+        <form id="supportForm">
+            <!-- Basic Information -->
+            <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address <span class="required">*</span></label>
+                <input type="text" id="address" placeholder="Complete residential address" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number <span class="required">*</span></label>
+                <input type="tel" id="contact" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>State <span class="required">*</span></label>
+                <input type="text" id="state" placeholder="e.g. Maharashtra" required>
+            </div>
+
+            <div class="form-group">
+                <label>City <span class="required">*</span></label>
+                <input type="text" id="city" placeholder="e.g. Kolhapur" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pincode <span class="required">*</span></label>
+                <input type="number" id="pincode" placeholder="6-digit pincode" min="100000" max="999999" required>
+            </div>
+
+            <!-- Support Type Selection -->
+            <div class="support-type-group">
+                <label style="font-size: 16px; font-weight: 700; margin-bottom: 20px; display: block;">
+                    <i class="fas fa-hand-holding-heart"></i> Choose Support Type <span class="required">*</span>
+                </label>
+                <div class="support-options">
+                    <div class="support-option" data-type="food">
+                        <div class="support-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div>Food Support</div>
+                        <small>Rice, Oil, Groceries</small>
+                    </div>
+                    <div class="support-option" data-type="clothes">
+                        <div class="support-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div>Clothes</div>
+                        <small>New/Old Clothing</small>
+                    </div>
+                    <div class="support-option" data-type="medical">
+                        <div class="support-icon">
+                            <i class="fas fa-medkit"></i>
+                        </div>
+                        <div>Medical Aid</div>
+                        <small>Medicines & Checkups</small>
+                    </div>
+                    <div class="support-option" data-type="financial">
+                        <div class="support-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div>Financial</div>
+                        <small>₹500 - ₹25,000</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Fields -->
+            <div id="dynamicFields" class="dynamic-fields">
+                <div id="foodFields">
+                    <div class="form-group dynamic-group">
+                        <label>Food Items <span class="required">*</span></label>
+                        <select id="foodType">
+                            <option value="">Select Items</option>
+                            <option value="Rice (10kg)">Rice (10kg bags)</option>
+                            <option value="Cooking Oil (5L)">Cooking Oil (5L)</option>
+                            <option value="Wheat Flour (20kg)">Wheat Flour (20kg)</option>
+                            <option value="Monthly Grocery Kit">Monthly Grocery Kit</option>
+                        </select>
+                    </div>
+                    <div class="form-group dynamic-group">
+                        <label>Quantity</label>
+                        <input type="number" id="foodQuantity" min="1" placeholder="Number of units">
+                    </div>
+                </div>
+
+                <div id="clothesFields">
+                    <div class="form-group dynamic-group">
+                        <label>Clothing Type <span class="required">*</span></label>
+                        <select id="clothesType">
+                            <option value="">Select Type</option>
+                            <option value="Sarees (Elder Women)">Sarees (Elder Women)</option>
+                            <option value="Kurta Pyjama (Men)">Kurta Pyjama (Men)</option>
+                            <option value="Winter Shawls">Winter Shawls</option>
+                            <option value="Undergarments">Undergarments</option>
+                        </select>
+                    </div>
+                    <div class="form-group dynamic-group">
+                        <label>Quantity</label>
+                        <input type="number" id="clothesQuantity" min="1" placeholder="Number of sets">
+                    </div>
+                </div>
+
+                <div id="medicalFields">
+                    <div class="form-group dynamic-group">
+                        <label>Medical Need <span class="required">*</span></label>
+                        <select id="medicalType">
+                            <option value="">Select Need</option>
+                            <option value="Regular Medicines (3 months)">Regular Medicines (3 months)</option>
+                            <option value="Blood Pressure Kit">Blood Pressure Kit</option>
+                            <option value="Blood Sugar Monitor">Blood Sugar Monitor</option>
+                            <option value="General Health Checkup">General Health Checkup</option>
+                        </select>
+                    </div>
+                    <div class="form-group dynamic-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="medicalAmount" min="500" placeholder="₹500+">
+                    </div>
+                </div>
+
+                <div id="financialFields">
+                    <div class="form-group dynamic-group">
+                        <label>Contribution Amount (₹) <span class="required">*</span></label>
+                        <input type="number" id="financialAmount" min="500" max="25000" placeholder="₹500 - ₹25,000">
+                    </div>
+                    <div class="form-group dynamic-group">
+                        <label>Payment Method</label>
+                        <select id="paymentMethod">
+                            <option value="GPay">GPay</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash">Cash (Visit Center)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Submit Support Request
+            </button>
+        </form>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        // Global state
+        let selectedSupportType = null;
+
+        // Support type selection
+        document.querySelectorAll('.support-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active from all
+                document.querySelectorAll('.support-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Activate clicked
+                this.classList.add('active');
+                selectedSupportType = this.dataset.type;
+                
+                // Show dynamic fields
+                showDynamicFields(selectedSupportType);
+                clearAllErrors();
+            });
+        });
+
+        function showDynamicFields(type) {
+            const dynamicFields = document.getElementById('dynamicFields');
+            const allFields = document.querySelectorAll('.dynamic-fields > div');
+            
+            allFields.forEach(field => field.style.display = 'none');
+            document.getElementById(type + 'Fields').style.display = 'block';
+            
+            setTimeout(() => {
+                dynamicFields.classList.add('active');
+            }, 100);
+        }
+
+        // Real-time validation
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (!field) return true;
+            
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMsg = '';
+            
+            switch(fieldId) {
+                case 'fullName':
+                    if (!value || value.length < 2 || !/^[a-zA-Z\s]+$/.test(value)) {
+                        errorMsg = 'Enter valid full name (2+ letters)';
+                        isValid = false;
+                    }
+                    break;
+                case 'contact':
+                    if (!value || !/^[6-9]\d{9}$/.test(value)) {
+                        errorMsg = 'Enter valid 10-digit phone number';
+                        isValid = false;
+                    }
+                    break;
+                case 'email':
+                    if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        errorMsg = 'Enter valid email address';
+                        isValid = false;
+                    }
+                    break;
+                case 'pincode':
+                    const pin = parseInt(value);
+                    if (!value || value.length !== 6 || pin < 100000) {
+                        errorMsg = 'Enter valid 6-digit pincode';
+                        isValid = false;
+                    }
+                    break;
+            }
+            
+            if (!isValid) {
+                field.classList.add('input-error');
+                showMessage(errorMsg, 'error');
+            } else {
+                field.classList.remove('input-error');
+            }
+            
+            return isValid;
+        }
+
+        function validateForm() {
+            let isValid = true;
+            
+            // Basic fields
+            ['fullName', 'address', 'contact', 'email', 'state', 'city', 'pincode'].forEach(id => {
+                isValid = validateField(id) && isValid;
+            });
+            
+            // Support type
+            if (!selectedSupportType) {
+                showMessage('Please select support type', 'error');
+                isValid = false;
+            } else {
+                // Dynamic field validation
+                switch(selectedSupportType) {
+                    case 'food':
+                        if (!document.getElementById('foodType').value) {
+                            showMessage('Please select food items', 'error');
+                            isValid = false;
+                        }
+                        break;
+                    case 'clothes':
+                        if (!document.getElementById('clothesType').value) {
+                            showMessage('Please select clothing type', 'error');
+                            isValid = false;
+                        }
+                        break;
+                    case 'medical':
+                        if (!document.getElementById('medicalType').value) {
+                            showMessage('Please select medical need', 'error');
+                            isValid = false;
+                        }
+                        break;
+                    case 'financial':
+                        const amount = parseInt(document.getElementById('financialAmount').value);
+                        if (!amount || amount < 500) {
+                            showMessage('Minimum contribution ₹500', 'error');
+                            isValid = false;
+                        }
+                        break;
+                }
+            }
+            
+            return isValid;
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll('.input-error').forEach(field => {
+                field.classList.remove('input-error');
+            });
+            const message = document.getElementById('message');
+            message.style.display = 'none';
+        }
+
+        function showMessage(text, type) {
+            const message = document.getElementById('message');
+            message.textContent = text;
+            message.className = type;
+            message.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => message.style.display = 'none', 6000);
+            }
+        }
+
+        // Form submission
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) return;
+            
+            // Collect data
+            const supportDetails = {};
+            switch(selectedSupportType) {
+                case 'food':
+                    supportDetails.type = selectedSupportType;
+                    supportDetails.value = document.getElementById('foodType').value;
+                    supportDetails.quantity = parseInt(document.getElementById('foodQuantity').value) || 1;
+                    break;
+                case 'clothes':
+                    supportDetails.type = selectedSupportType;
+                    supportDetails.value = document.getElementById('clothesType').value;
+                    supportDetails.quantity = parseInt(document.getElementById('clothesQuantity').value) || 1;
+                    break;
+                case 'medical':
+                    supportDetails.type = selectedSupportType;
+                    supportDetails.value = document.getElementById('medicalType').value;
+                    supportDetails.amount = parseInt(document.getElementById('medicalAmount').value) || 0;
+                    break;
+                case 'financial':
+                    supportDetails.type = selectedSupportType;
+                    supportDetails.value = 'financial';
+                    supportDetails.amount = parseInt(document.getElementById('financialAmount').value);
+                    supportDetails.method = document.getElementById('paymentMethod').value;
+                    break;
+            }
+            
+            // Admin-ready data structure
+            const formData = {
+                id: 'OLD' + Date.now(),
+                name: document.getElementById('fullName').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                contact: document.getElementById('contact').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                state: document.getElementById('state').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                pincode: document.getElementById('pincode').value.trim(),
+                supportType: selectedSupportType,
+                supportValue: supportDetails,
+                date: new Date().toLocaleDateString('en-IN'),
+                status: 'pending',
+                timestamp: Date.now()
+            };
+            
+            // Save to localStorage for admin
+            try {
+                let oldageData = JSON.parse(localStorage.getItem('oldageSupport')) || [];
+                oldageData.unshift(formData);
+                localStorage.setItem('oldageSupport', JSON.stringify(oldageData));
+                
+                showMessage('🎉 Thank you for your support! Our team will contact you within 24 hours.', 'success');
+                
+                // Reset form
+                this.reset();
+                document.getElementById('dynamicFields').classList.remove('active');
+                selectedSupportType = null;
+                document.querySelectorAll('.support-option').forEach(opt => opt.classList.remove('active'));
+                
+                console.log('✅ Old age support saved:', formData);
+                console.log('📊 Total records:', oldageData.length);
+                
+            } catch (error) {
+                showMessage('Error saving data. Please try again.', 'error');
+                console.error('LocalStorage error:', error);
+            }
+        });
+
+        // Real-time field validation
+        ['fullName', 'contact', 'email', 'pincode'].forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                input.addEventListener('blur', () => validateField(id));
+                input.addEventListener('input', () => {
+                    if (input.classList.contains('input-error')) {
+                        input.classList.remove('input-error');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
